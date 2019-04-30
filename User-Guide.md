@@ -6,9 +6,6 @@
   * non environment set up can be followed using requirements.txt if desired
 * Intel compiler **OR** executables and library (only for similar architecture as built)
 
-Non anaconda installations require a separate build of ecCodes python API:
-* [ecCodes python API](https://confluence.ecmwf.int//display/ECC/Releases)
-
 ## Installation
 
 Anaconda python, unix systems (recommended)
