@@ -22,4 +22,4 @@ Welcome to eh UNRESP Forecasting Wiki. :construction: WARNING this Wiki is under
 
 ## About
 
-This documentation is being slowly updated
+This documentation is being slowly updated. The forecasting model is as yet not operational.
