@@ -35,7 +35,6 @@ ensure the same behaviour as used by Sara.
 mapping as used by Sara. Consider switching back to 1 at a later
 date.
 * IUTMZN – Set to 16. This is the UTM zone for Nicaragua.
-5
 * XREFKM – Set to 525.09417. This is the x-coordinate of the reference
 point (lower left corner) of the intended output grid. I think
 this is an easting (km) relative to the lower left corner of the UTM
