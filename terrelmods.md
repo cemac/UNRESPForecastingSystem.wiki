@@ -1,4 +1,4 @@
-In terrel.for, delete the ‘flen’ argument in the line "inquire(file=datafil(k),exist=lexist,flen=isize)".
+In terrel.for, delete the `flen` argument in the line `inquire(file=datafil(k),exist=lexist,flen=isize)`.
 This is a Lahey-specific argument.
 
 * params.trl, comment out the ‘Lahey F95 Compiler’ block and
