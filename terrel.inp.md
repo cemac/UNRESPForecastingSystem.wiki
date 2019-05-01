@@ -42,9 +42,7 @@ this is an easting (km) relative to the lower left corner of the UTM
 zone being used.
 * YREFKM – Set to 1294.23926. This is the corresponding y-coordinate
 (northing).
-* NX – For a 1km resolution, set to 91; for a 100m resolution, set to
-901. This is the intended number of grid cells in x.
-* NY – For a 1km resolution, set to 55; for a 100m resolution, set to
-541. This is the intended number of grid cells in y.
+* NX – For a 1km resolution, set to 91; for a 100m resolution, set to 901. This is the intended number of grid cells in x.
+* NY – For a 1km resolution, set to 55; for a 100m resolution, set to 541. This is the intended number of grid cells in y.
 * DGRIDKM – For a 1km resolution, set to 1.0; for a 100m resolution,
 set to 0.1. This is the intended grid spacing (in x and y) in km.
