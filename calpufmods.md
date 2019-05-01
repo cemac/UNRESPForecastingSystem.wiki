@@ -5,14 +5,14 @@ in params.puf
 to FOGOUT), insert the following lines of code to write out the hourly
 concentrations to individual file:
 ```fortran
-do i s p e c =1, nspec
-wr i t e ( i n f i l e , 1 0 0 0 0 ) i spe c , nn
-10000 format ( ’ concrec ’ , I2 . 2 , I4 . 4 , ’ . dat ’ )
-open (50 , f i l e=i n f i l e )
-do i =1, nr e c
-wr i t e ( 5 0 ,  ) c h i r e c ( i , i s p e c )
+do ispec=1,nspec
+write ( infile ,10000 ) ispec , nn
+10000 format (’concrec’ ,I2.2,I4.4, ’.dat’)
+open (50,file=infile)
+do i=1,nrec
+write (50, *) chirec(i,ispec)
 end do
 end do
-c l o s e (5 0)
+close (50)
 ```
 * Also add `character*150 infile` to the declarations of this subroutine.
