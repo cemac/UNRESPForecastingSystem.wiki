@@ -1,3 +1,10 @@
+- [Requirements(recommended)](#Requirements)
+- [Installation(recommended)](#Installation)
+- [Usage(recommended)](#Usage)
+- [Viewing Output](#Viewing-Output)
+- [Usage Further](#Usage Further)
+- [Alternative Instructions](#Alternatives)
+
 ## Requirements ##
 
 * UNIX operating system (tested: CentOS Ubuntu)
@@ -13,6 +20,7 @@ Anaconda python, unix systems (recommended)
 ```
 git clone https://github.com/cemac/UNRESPForecastingSystem.git
 cd UNRESPForecastingSystem
+./installcalpuff.sh
 conda env create -f environment.yml
 ```
 
@@ -27,7 +35,7 @@ cd $HOME/UNRESPForecastingSystem
 
 **NB** If no intel compilers the executables and libraries must be copied over to CALPUFF_EXE
 
-For help run `.\Run_ext.sh -h`
+For help and additional options run `.\Run_ext.sh -h`
 
 ```
  Run_ext.sh
@@ -63,6 +71,7 @@ For help run `.\Run_ext.sh -h`
 ```
 
 Run.sh is set up default to leeds production behaviour to run as a chronjob displaying at [~earunres](https://homepages.see.leeds.ac.uk/~earunres/UNRESP_VIZ/index.html)
+
 ## Viewing Output
 
 The output can be viewed by running:
@@ -114,3 +123,59 @@ forecasting scripts ran with a `-n` option to move to that location.
   ```
 
 <hr>
+
+# Alternatives
+
+If you do not wish to use Anaconda, this code also works with old python provided you build EcCodes python library
+
+## Requirements
+
+* Python > 2.7
+* Standard python libraries + basemap (see requirements.txt) or turn off visualization
+* ECMWF EcCodes Python Library (requires build with correct flags)
+* Intel compiler
+
+## Installation 
+
+```
+git clone https://github.com/cemac/UNRESPForecastingSystem.git
+cd UNRESPForecastingSystem
+./installcalpuff.sh
+```
+
+* Install EcCodes and minimum python libraries
+
+## Usage
+
+An example of running a non recommended set up
+
+is in `Run.sh`
+
+```bash
+#!/usr/bin/bash --login # Use users login to pick up environment
+module load bit  # Leeds specific dependencies
+module load intel/17.0.0  # Leeds system uses module
+module load python2 python-libs  # Load in ancient python 
+# Force pick up of Eccodes build
+export PYTHONPATH="~/eccodes-2.6.0/lib/python2.7/site-packages:${PYTHONPATH}"
+# Set default viz location to a strange place
+vizhome=~earunres
+<Main bulk of code same as Run_ext.sh>
+# As visualization is to strange place archive back to sensible place
+# Forcing bespoke set up e.g. only using 
+# On the first day of each month archive last month.
+day=`date '+%d'`
+if [[ "$day" == 01 ]];
+then
+  echo "### Archiving Previous month ###"
+  if [[ "$USER" == 'earmgr' ]];
+  then
+    ./tools/example_archiving/CALPUFFarchive.sh
+    ./tools/example_archiving/NAMarchive.sh
+    ./tools/example_archiving/VIZarchive.sh
+  else
+    # This is only set up for Mark at leeds.
+    echo 'set up for Leeds Production only'
+  fi
+fi
+```
