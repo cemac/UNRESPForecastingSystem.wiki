@@ -2,7 +2,7 @@
 - [Installation(recommended)](#Installation)
 - [Usage(recommended)](#Usage)
 - [Viewing Output](#Viewing-Output)
-- [Usage Further](#Usage Further)
+- [Usage Further](#Usage-Further)
 - [Alternative Instructions](#Alternatives)
 
 ## Requirements ##
