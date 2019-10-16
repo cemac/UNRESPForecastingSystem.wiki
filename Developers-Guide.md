@@ -65,8 +65,12 @@ After including the required code changes outlined in CALPUFF_MODS
 
 # Visualization
 
-## Python Tools
+*Brief overview below*
 
+* full guide in process [here](visualization)
+
+## Python Tools
+ 
 Run.sh automatically runs the Python vizualisation tools.
 
 # Static Site image viewer.
